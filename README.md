@@ -1,20 +1,47 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MedCore Platform Admin
 
-# Run and deploy your AI Studio app
+Platform administration console for managing healthcare facility subscription plans, feature entitlements, seat/booking quotas, and audit logs.
 
-This contains everything you need to run your app locally.
+## Tech Stack
+- **Frontend:** React 19, Vite 8, Tailwind CSS v4, TypeScript (`src/`)
+- **Backend:** Node.js 24, Express 4, SQLite (`node:sqlite`), TypeScript (`backend/`)
 
-View your app in AI Studio: https://ai.studio/apps/8ffadd25-e76e-4f2f-af46-0ebb50363452
+## Requirements
+- Node.js 24+ (uses built-in `node:sqlite` and `node:test`)
+- npm 10+
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
+## Installation & Environment Setup
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```powershell
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and configure secrets (especially `JWT_SECRET` for non-dev environments):
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+## Running Locally
+Start the backend API (`http://localhost:4000`) and Vite frontend (`http://localhost:3000`, proxying `/api` to `:4000`):
+```powershell
+npm run dev:backend
+npm run dev
+```
+
+## Testing & Typechecking
+```powershell
+npm test
+npm run lint
+```
+
+## Documentation
+All architecture, API contracts, database schema, business rules, and decisions live in [`docs/`](docs/CONTEXT.md).
+
+## Project Structure
+- `src/` — React frontend SPA
+- `backend/` — Express + SQLite REST API and test suites
+- `docs/` — Persistent project context, API contract, schema, and decisions
+
+## Deployment
+1. Build frontend assets: `npm run build`
+2. Start backend in production (`NODE_ENV=production` with a 32+ char `JWT_SECRET`): `npm run start:backend`
+3. Verify readiness: `GET /api/v1/health`
