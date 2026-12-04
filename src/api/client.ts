@@ -9,6 +9,7 @@ import {
 } from '../types/facility';
 
 const TOKEN_STORAGE_KEY = 'medcore_admin_token_v1';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 export interface AuthUser {
   id: string;
@@ -74,7 +75,7 @@ async function apiRequest<T>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(path, { ...init, headers });
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
   const json = (await response.json()) as ApiSuccess<T> | ApiFailure;
 
   if (!response.ok || !json.success) {
