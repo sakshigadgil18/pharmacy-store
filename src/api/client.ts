@@ -76,7 +76,26 @@ async function apiRequest<T>(
   }
 
   const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
-  const json = (await response.json()) as ApiSuccess<T> | ApiFailure;
+  const responseBody = await response.text();
+  let json: ApiSuccess<T> | ApiFailure;
+
+  try {
+    json = JSON.parse(responseBody) as ApiSuccess<T> | ApiFailure;
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) {
+      throw error;
+    }
+
+    const responseType = response.headers.get('content-type') || 'unknown content type';
+    const responseMessage = responseBody.trim()
+      ? `non-JSON (${responseType})`
+      : 'an empty response';
+    throw new ApiClientError(
+      response.status,
+      'INVALID_API_RESPONSE',
+      `The API returned ${responseMessage} (HTTP ${response.status}). Check that VITE_API_BASE_URL points to the running backend.`,
+    );
+  }
 
   if (!response.ok || !json.success) {
     const failure = json as ApiFailure;
