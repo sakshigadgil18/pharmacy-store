@@ -4,8 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node -e \"console.log('Backend build ready')\"",
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "test": "tsx --test tests/**/*.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "tsx": "^4.21.0"
   }
 }
